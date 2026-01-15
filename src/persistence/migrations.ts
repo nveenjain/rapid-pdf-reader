@@ -63,7 +63,7 @@ function setStorageItem<T>(key: string, value: T): void {
 // Migration: Version 0 -> 1 (Initial schema)
 // ============================================================================
 migrations.set(1, () => {
-  console.log('[Migration] Running migration to v1 (initial schema)');
+  console.warn('[Migration] Running migration to v1 (initial schema)');
 
   // This is the initial version, so we need to handle any legacy data
   // that might exist from before the versioning system was in place
@@ -91,7 +91,7 @@ migrations.set(1, () => {
     }
   }
 
-  console.log('[Migration] Migration to v1 complete');
+  console.warn('[Migration] Migration to v1 complete');
 });
 
 /**
@@ -132,7 +132,7 @@ function migrateObjectDates(obj: unknown): unknown {
 // Migration: Version 1 -> 2 (Example future migration)
 // ============================================================================
 // migrations.set(2, () => {
-//   console.log('[Migration] Running migration to v2');
+//   console.warn('[Migration] Running migration to v2');
 //
 //   // Example: Add a new field to all documents
 //   const documentIndexKey = 'rpdf:document_index';
@@ -148,7 +148,7 @@ function migrateObjectDates(obj: unknown): unknown {
 //     }
 //   }
 //
-//   console.log('[Migration] Migration to v2 complete');
+//   console.warn('[Migration] Migration to v2 complete');
 // });
 
 /**
@@ -295,7 +295,7 @@ export function migrateWithBackup(
   } catch (error) {
     console.error('[Migration] Migration failed, restoring backup...');
     restoreBackup(backup);
-    console.log('[Migration] Backup restored');
+    console.warn('[Migration] Backup restored');
     throw error;
   }
 }

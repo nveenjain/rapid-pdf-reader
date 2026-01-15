@@ -12,10 +12,6 @@ import { Loader2 } from "lucide-react";
 // Configure PDF.js worker
 if (typeof window !== "undefined") {
   pdfjs.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjs.version}/pdf.worker.min.mjs`;
-  // #region agent log
-  console.log('[DEBUG-A] Worker configured', {version:pdfjs.version,workerSrc:pdfjs.GlobalWorkerOptions.workerSrc});
-  fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:15',message:'Worker configured',data:{version:pdfjs.version,workerSrc:pdfjs.GlobalWorkerOptions.workerSrc},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'A'})}).catch((e)=>console.log('[DEBUG] fetch error',e));
-  // #endregion
 }
 
 export interface PDFViewerProps {
@@ -82,7 +78,7 @@ export function PDFViewer({
   );
   const [currentPage, setCurrentPage] = React.useState(initialPage);
   const [scale, setScale] = React.useState(initialScale);
-  const [pageStates, setPageStates] = React.useState<Map<number, PageRenderState>>(
+  const [_pageStates, setPageStates] = React.useState<Map<number, PageRenderState>>(
     new Map()
   );
   const [isLoading, setIsLoading] = React.useState(false);
@@ -113,10 +109,6 @@ export function PDFViewer({
     const loadDocument = async () => {
       setIsLoading(true);
       setError(null);
-      // #region agent log
-      console.log('[DEBUG-C] loadDocument called', {hasPdfData:!!pdfData,hasPdfUrl:!!pdfUrl,pdfUrl:pdfUrl||null});
-      fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:101',message:'loadDocument called',data:{hasPdfData:!!pdfData,hasPdfUrl:!!pdfUrl,pdfUrl:pdfUrl||null},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'C'})}).catch(()=>{});
-      // #endregion
 
       try {
         const loadingTask = pdfjs.getDocument(
@@ -124,10 +116,6 @@ export function PDFViewer({
         );
 
         const doc = await loadingTask.promise;
-        // #region agent log
-        console.log('[DEBUG-A,B] Document loaded successfully', {numPages:doc.numPages,cancelled});
-        fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:112',message:'Document loaded successfully',data:{numPages:doc.numPages,cancelled},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'A,B'})}).catch(()=>{});
-        // #endregion
 
         if (cancelled) {
           doc.destroy();
@@ -138,10 +126,6 @@ export function PDFViewer({
         setPageStates(new Map());
         onDocumentLoad?.(doc);
       } catch (err) {
-        // #region agent log
-        console.log('[DEBUG-A,C] Document load error', {error:err instanceof Error ? err.message : String(err)});
-        fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:125',message:'Document load error',data:{error:err instanceof Error ? err.message : String(err)},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'A,C'})}).catch(()=>{});
-        // #endregion
         if (cancelled) return;
 
         const error =
@@ -199,10 +183,6 @@ export function PDFViewer({
   // Render a single page
   const renderPage = React.useCallback(
     async (pageNumber: number) => {
-      // #region agent log
-      console.log('[DEBUG-B,D] renderPage called', {pageNumber,hasPdfDoc:!!pdfDocument,hasCanvas:canvasRefs.current.has(pageNumber)});
-      fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:176',message:'renderPage called',data:{pageNumber,hasPdfDoc:!!pdfDocument,hasCanvas:canvasRefs.current.has(pageNumber)},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'B,D'})}).catch(()=>{});
-      // #endregion
       if (!pdfDocument) return;
 
       const canvas = canvasRefs.current.get(pageNumber);
@@ -244,10 +224,6 @@ export function PDFViewer({
 
         // Set canvas dimensions
         const context = canvas.getContext("2d");
-        // #region agent log
-        console.log('[DEBUG-E] Canvas context obtained', {pageNumber,hasContext:!!context,viewportWidth:viewport.width,viewportHeight:viewport.height,scale});
-        fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:218',message:'Canvas context obtained',data:{pageNumber,hasContext:!!context,viewportWidth:viewport.width,viewportHeight:viewport.height,scale},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'E'})}).catch(()=>{});
-        // #endregion
         if (!context) return;
 
         canvas.height = viewport.height;
@@ -264,10 +240,6 @@ export function PDFViewer({
         pageRenderTasks.current.set(pageNumber, renderTask);
 
         await renderTask.promise;
-        // #region agent log
-        console.log('[DEBUG-B,E] Page render complete', {pageNumber});
-        fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:236',message:'Page render complete',data:{pageNumber},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'B,E'})}).catch(()=>{});
-        // #endregion
 
         // Update state to rendered and clear ref
         renderingPagesRef.current.delete(pageNumber);
@@ -398,10 +370,6 @@ export function PDFViewer({
   // Register canvas ref - uses stable ref to avoid remounting canvases
   const setCanvasRef = React.useCallback(
     (pageNumber: number) => (canvas: HTMLCanvasElement | null) => {
-      // #region agent log
-      console.log('[DEBUG-B] setCanvasRef called', {pageNumber,hasCanvas:!!canvas});
-      fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'PDFViewer.tsx:352',message:'setCanvasRef called',data:{pageNumber,hasCanvas:!!canvas},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'B',runId:'post-fix'})}).catch(()=>{});
-      // #endregion
       if (canvas) {
         canvasRefs.current.set(pageNumber, canvas);
         renderPageRef.current(pageNumber); // Use ref for stable callback

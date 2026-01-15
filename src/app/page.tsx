@@ -39,18 +39,10 @@ export default function Home() {
   const handleFileSelect = useCallback(async (file: File) => {
     setIsUploading(true);
     setUploadError(undefined);
-    // #region agent log
-    console.log('[DEBUG-C] handleFileSelect called', {fileName:file.name,fileSize:file.size,fileType:file.type});
-    fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'page.tsx:30',message:'handleFileSelect called',data:{fileName:file.name,fileSize:file.size,fileType:file.type},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'C'})}).catch(()=>{});
-    // #endregion
 
     try {
       // 1. Create Blob URL for PDF viewer (more stable than ArrayBuffer for workers)
       const blobUrl = URL.createObjectURL(file);
-      // #region agent log
-      console.log('[DEBUG-C] Blob URL created', {blobUrl});
-      fetch('http://127.0.0.1:7242/ingest/48c504a0-184b-4d87-b6da-24d815beb2a8',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'page.tsx:38',message:'Blob URL created',data:{blobUrl},timestamp:Date.now(),sessionId:'debug-session',hypothesisId:'C'})}).catch(()=>{});
-      // #endregion
       setPdfUrl(blobUrl);
 
       // 2. Hash the PDF content for identification
@@ -109,7 +101,7 @@ export default function Home() {
     } finally {
       setIsUploading(false);
     }
-  }, [settings.reading.defaultWPM, setDocument, setRSVPWords, addDocument, addTab, setActiveTab]);
+  }, [settings.reading.defaultWPM, setDocument, setRSVPWords, addDocument, addTab, setActiveTab, getProgress, initializeProgress]);
 
   const handleClearError = useCallback(() => {
     setUploadError(undefined);
