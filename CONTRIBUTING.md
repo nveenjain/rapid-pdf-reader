@@ -269,9 +269,9 @@ describe('ComponentName', () => {
 
 ## Questions?
 
-- **General questions** — Open a [Discussion](https://github.com/OWNER/rapid-pdf-reader/discussions)
-- **Bug reports** — Open an [Issue](https://github.com/OWNER/rapid-pdf-reader/issues)
-- **Feature requests** — Start a [Discussion](https://github.com/OWNER/rapid-pdf-reader/discussions/categories/ideas) first
+- **General questions** — Open a [Discussion](https://github.com/nveenjain/rapid-pdf-reader/discussions)
+- **Bug reports** — Open an [Issue](https://github.com/nveenjain/rapid-pdf-reader/issues)
+- **Feature requests** — Start a [Discussion](https://github.com/nveenjain/rapid-pdf-reader/discussions/categories/ideas) first
 
 ---
 

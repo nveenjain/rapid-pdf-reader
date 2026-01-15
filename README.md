@@ -67,7 +67,7 @@ RSVP (Rapid Serial Visual Presentation) is a speed reading technique that displa
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/rapid-pdf-reader.git
+   git clone https://github.com/nveenjain/rapid-pdf-reader.git
    cd rapid-pdf-reader
    ```
 
