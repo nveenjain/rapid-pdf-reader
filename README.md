@@ -10,6 +10,8 @@
 
   **Read PDFs at lightning speed using RSVP (Rapid Serial Visual Presentation)**
 
+  [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fnveenjain%2Frapid-pdf-reader)
+
   [Features](#features) • [Getting Started](#getting-started) • [Usage](#usage) • [Keyboard Shortcuts](#keyboard-shortcuts) • [Contributing](#contributing)
 
 </div>
@@ -90,6 +92,18 @@ RSVP (Rapid Serial Visual Presentation) is a speed reading technique that displa
 npm run build
 npm start
 ```
+
+### Deploy to Vercel
+
+The easiest way to deploy is with [Vercel](https://vercel.com):
+
+1. Click the **Deploy with Vercel** button above, or
+2. Connect your GitHub repo at [vercel.com/new](https://vercel.com/new)
+
+Vercel will automatically:
+- Build and deploy on every push to `main`
+- Provide a production URL (e.g., `rapid-pdf-reader.vercel.app`)
+- Handle SSL certificates and CDN
 
 ## Usage
 
